@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moontrick — bid, trump, outwit the Cartographer</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage" aria-label="Moontrick card table">
+  <div id="sky" aria-hidden="true"></div>
+  <header id="topbar">
+    <div class="brand"><span class="brand-moon" aria-hidden="true"></span><span class="brand-name">Moontrick</span><span class="brand-sub">the night-market trick table</span></div>
+    <div id="round-chip" class="chip">Round 1</div>
+    <div id="trump-chip" class="chip trump-chip"></div>
+    <div class="top-actions">
+      <button id="btn-help" class="icon-btn" title="How to play (H)">?</button>
+      <button id="btn-pause" class="icon-btn" title="Pause (P)">&#10073;&#10073;</button>
+      <button id="btn-mute" class="icon-btn" title="Mute (M)">&#9836;</button>
+      <button id="btn-restart" class="icon-btn" title="Restart match (R)">&#8635;</button>
+    </div>
+  </header>
+
+  <section id="ai-zone" aria-label="The Cartographer">
+    <div id="ai-portrait" aria-hidden="true"></div>
+    <div id="ai-meta">
+      <div class="who-name">The Cartographer</div>
+      <div id="ai-line" class="who-line">charts every trick before it is played</div>
+      <div id="ai-bid" class="bid-pill"></div>
+    </div>
+    <div id="ai-hand" class="hand ai-hand"></div>
+  </section>
+
+  <main id="table">
+    <div id="felt" aria-hidden="true"></div>
+    <div id="deck-zone">
+      <div id="deck-pile" class="pile"></div>
+      <div class="pile-label" id="deck-label">Deck</div>
+      <div id="discard-pile" class="pile"></div>
+      <div class="pile-label" id="discard-label">Discard</div>
+    </div>
+    <div id="trick-zone">
+      <div id="trick-ai" class="trick-slot"></div>
+      <div id="trick-vs" aria-hidden="true"></div>
+      <div id="trick-player" class="trick-slot"></div>
+    </div>
+    <div id="banner" role="status"></div>
+    <div id="floaters" aria-hidden="true"></div>
+  </main>
+
+  <aside id="side-panel">
+    <div class="panel-title">Race to 120</div>
+    <div id="score-rows"></div>
+    <div class="panel-title focus-title">Focus <span id="focus-pips"></span></div>
+    <div id="focus-actions">
+      <button id="btn-peek" class="focus-btn"><span class="fb-name">Peek</span><span class="fb-cost">2 Focus</span><span class="fb-desc">reveal one of his cards</span></button>
+      <button id="btn-swap" class="focus-btn"><span class="fb-name">Swap</span><span class="fb-cost">2 Focus</span><span class="fb-desc">trade a card with the deck</span></button>
+      <button id="btn-double" class="focus-btn"><span class="fb-name">Double</span><span class="fb-cost">3 Focus</span><span class="fb-desc">next trick pays +10</span></button>
+    </div>
+    <div id="log" aria-live="polite"></div>
+  </aside>
+
+  <section id="player-zone" aria-label="Your hand">
+    <div id="player-meta">
+      <span class="who-name">You</span>
+      <span id="player-bid" class="bid-pill"></span>
+      <span id="hint-line"></span>
+    </div>
+    <div id="player-hand" class="hand player-hand"></div>
+  </section>
+
+  <div id="bid-panel" class="overlay-panel hidden"></div>
+  <div id="round-panel" class="overlay-panel hidden"></div>
+  <div id="title-screen" class="screen hidden"></div>
+  <div id="end-screen" class="screen hidden"></div>
+  <div id="help-panel" class="screen hidden"></div>
+  <div id="pause-screen" class="screen hidden"></div>
+  <p id="sr-status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
